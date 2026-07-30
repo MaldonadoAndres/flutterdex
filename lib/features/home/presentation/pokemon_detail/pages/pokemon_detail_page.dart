@@ -96,13 +96,13 @@ class _PokemonDetailPageState extends State<PokemonDetailPage> {
                       children: [
                         Column(
                           children: [
-                            const BorderedText(text: 'Height'),
+                            const BorderedText(text: 'Altura'),
                             BorderedText(text: '${pokemon.height / 10} m'),
                           ],
                         ),
                         Column(
                           children: [
-                            const BorderedText(text: 'Weight'),
+                            const BorderedText(text: 'Peso'),
                             BorderedText(text: '${pokemon.weight / 10} kg'),
                           ],
                         ),
