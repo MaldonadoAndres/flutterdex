@@ -49,11 +49,9 @@ class _PokemonDetailPageState extends State<PokemonDetailPage> {
                   icon: Icon(
                     pokemon.isFavorite ? Icons.favorite : Icons.favorite_border,
                   ),
-                  onPressed: () {
-                    context.read<PokemonDetailBloc>().add(
-                      ToggleFavorite(pokemon),
-                    );
-                  },
+                  onPressed: () => BlocProvider.of<PokemonDetailBloc>(
+                    context,
+                  ).add(ToggleFavorite(pokemon)),
                 ),
               ],
             ),
