@@ -34,11 +34,10 @@ class _FavoritesPageState extends State<FavoritesPage> {
               title: 'Favorites',
               onSearch: (query) => BlocProvider.of<FavoritesBloc>(
                 context,
-              ).add(FilteredFavorites(query)),
+              ).add(FilteredFavorites(query: query)),
               onCancelSearch: () => BlocProvider.of<FavoritesBloc>(
                 context,
-                //TODO: Refactor event to use default value
-              ).add(const FilteredFavorites('')),
+              ).add(const FilteredFavorites()),
               showFavorites: false,
             ),
             body: SafeArea(
