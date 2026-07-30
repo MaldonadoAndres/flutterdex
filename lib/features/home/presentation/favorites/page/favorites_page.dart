@@ -32,11 +32,13 @@ class _FavoritesPageState extends State<FavoritesPage> {
           return Scaffold(
             appBar: HomeAppBar(
               title: 'Favorites',
-              onSearch: (query) =>
-                  context.read<FavoritesBloc>().add(FilteredFavorites(query)),
-              onCancelSearch: () => context.read<FavoritesBloc>().add(
-                const FilteredFavorites(''),
-              ),
+              onSearch: (query) => BlocProvider.of<FavoritesBloc>(
+                context,
+              ).add(FilteredFavorites(query)),
+              onCancelSearch: () => BlocProvider.of<FavoritesBloc>(
+                context,
+                //TODO: Refactor event to use default value
+              ).add(const FilteredFavorites('')),
               showFavorites: false,
             ),
             body: SafeArea(
