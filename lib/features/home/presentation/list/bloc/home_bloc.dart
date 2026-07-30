@@ -67,7 +67,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         .toList();
 
     if (filteredPokemons.isEmpty) {
-      emit(HomeSearchError('No Pokémon found for "${event.query}"'));
+      emit(
+        HomeSearchError('No se encontraron pokemons para: "${event.query}"'),
+      );
     } else {
       emit(HomeLoaded(filteredPokemons));
     }
